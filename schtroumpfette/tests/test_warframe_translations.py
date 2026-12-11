@@ -160,6 +160,18 @@ def test_real_overrides_cover_the_test_events(translator, sources):
     assert translator.item("/Lotus/StoreItems/Types/Gameplay/Events/RoadToTauEvent/RoadToTauEventResource") == "Chair de Lune"
 
 
+def test_real_overrides_cover_tau_and_razorback(translator):
+    """Identifiants de la mise à jour 45, absents des exports de browse.wf à sa sortie."""
+    assert translator.node("TauNode104") == "Cascade du Néant (Fornax)"
+    assert translator.node("TauNode156") == "Basalte (Perita)"
+    assert translator.mission("MT_CONVOY_DEFENSE") == "Convoi"
+    assert translator.text("/Lotus/Language/Menu/CorpusRazorbackProject") == "Armada Razorback"
+    assert translator.node("EventNode5") == "À côté du relais attaqué"
+    path = "/Lotus/StoreItems/Types/Items/ShipDecos/Tau/LisetPropBaroKiTeerXenofloraPedestal"
+    assert translator.item(path) == "Décoration Piédestal Xénoflore"
+    assert not translator.missing
+
+
 def test_read_overrides(tmp_path):
     path = tmp_path / "textes_fr.json"
     path.write_text('{"/Lotus/X": "X"}', encoding="utf-8")
